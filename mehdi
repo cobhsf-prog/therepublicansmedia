@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News/Magazine — Starter Template</title>
+  <meta name="description" content="A clean, responsive news & magazine layout inspired by the Wix News Blog template." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0f11;         /* page background */
+      --card:#151519;       /* card background */
+      --muted:#a0a3ad;      /* subtle text */
+      --text:#e9e9ee;       /* main text */
+      --accent:#ff3b3b;     /* accent red */
+      --accent-2:#ffd166;   /* secondary accent */
+      --border:#26262c;     /* hairline borders */
+      --link:#8ab4ff;       /* link color */
+      --radius:16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+    }
+
+    /* CSS Reset (tiny) */
+    *,*::before,*::after{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    img{max-width:100%;display:block}
+    a{text-decoration:none;color:inherit}
+    button,input,select,textarea{font:inherit}
+
+    body{
+      background:linear-gradient(180deg,#0c0c0e, #101015 40%, #0f0f11);
+      color:var(--text);
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
+      line-height:1.6;
+    }
+
+    .container{width:min(1200px, 92%);margin-inline:auto}
+
+    /* Top announcement bar */
+    .topbar{background:#0a0a0c;border-bottom:1px solid var(--border);color:var(--muted);font-size:.85rem}
+    .topbar .container{display:flex;align-items:center;justify-content:space-between;padding:.5rem 0}
+    .chip{display:inline-flex;align-items:center;gap:.5rem;background:#141418;border:1px solid var(--border);color:#cbd1dd;padding:.35rem .6rem;border-radius:999px}
+    .chip .dot{width:.45rem;height:.45rem;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+
+    /* Header / Nav */
+    header{position:sticky;top:0;z-index:50;background:rgba(15,15,17,.72);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0}
+    .brand{display:flex;align-items:center;gap:.8rem}
+    .logo{width:36px;height:36px;border-radius:10px;background:radial-gradient(120% 120% at 0% 0%, var(--accent), #ff6b6b 45%, #ffb199);box-shadow:0 6px 16px rgba(255,59,59,.35)}
+    .brand h1{font-family:"Playfair Display",serif;font-weight:700;font-size:1.35rem;letter-spacing:.4px}
+
+    .menu{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+    .menu a{padding:.55rem .8rem;border-radius:10px;color:#dfe3ee;border:1px solid transparent}
+    .menu a:hover{background:#191922;border-color:var(--border)}
+
+    .searchbar{display:flex;align-items:center;gap:.6rem;background:#14141a;border:1px solid var(--border);padding:.45rem .6rem;border-radius:999px;min-width:200px}
+    .searchbar input{all:unset;color:#cbd1dd;width:160px}
+    .icon{width:18px;height:18px;opacity:.75}
+
+    .cta{display:inline-flex;align-items:center;gap:.6rem;background:var(--accent);color:#111;padding:.55rem .9rem;border-radius:999px;font-weight:700;border:1px solid #ff8989;box-shadow:0 8px 18px rgba(255,59,59,.35)}
+    .cta:hover{transform:translateY(-1px)}
+
+    .hamburger{display:none}
+
+    /* Hero */
+    .hero{padding:2rem 0}
+    .grid-hero{display:grid;grid-template-columns:2fr 1.2fr;gap:1.2rem}
+    .feature{-webkit-mask-image: -webkit-radial-gradient(white, black);position:relative;overflow:hidden;border-radius:var(--radius);background:linear-gradient(180deg,#0e0e12,#111118);border:1px solid var(--border)}
+    .feature img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9;filter:saturate(1.05)}
+    .feature .content{position:absolute;inset:auto 0 0 0;padding:1.1rem 1.1rem 1.1rem; background:linear-gradient(180deg,rgba(0,0,0,0), rgba(4,4,6,.7) 35%, rgba(7,7,9,.95));}
+    .badge{display:inline-flex;gap:.5rem;align-items:center;padding:.35rem .6rem;border-radius:999px;background:rgba(255,255,255,.06);backdrop-filter:blur(4px);border:1px solid var(--border);font-weight:600;font-size:.8rem}
+    .badge--accent{background:rgba(255,59,59,.15);border-color:#3a1b1b}
+    .feature h2{margin:.6rem 0 .35rem;font-family:"Playfair Display",serif;font-weight:700;font-size:1.6rem;line-height:1.2}
+    .meta{color:var(--muted);font-size:.9rem}
+
+    .stack{display:grid;gap:1.2rem}
+    .stack .feature img{aspect-ratio:16/10}
+
+    /* Category Tabs */
+    .tabs{display:flex;flex-wrap:wrap;gap:.6rem;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:1rem 0;margin:1.5rem 0}
+    .tab{padding:.5rem .9rem;border-radius:999px;background:#16161c;border:1px solid var(--border);cursor:pointer}
+    .tab.active{background:var(--accent);color:#111;border-color:#642828;font-weight:800}
+
+    /* Articles Grid */
+    .grid{display:grid;gap:1.2rem}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:transform .25s ease}
+    .card:hover{transform:translateY(-4px)}
+    .card img{width:100%;height:220px;object-fit:cover}
+    .card .body{padding:1rem}
+    .card .title{font-family:"Playfair Display",serif;font-weight:700;font-size:1.15rem;line-height:1.35;margin:.35rem 0 .35rem}
+    .card .excerpt{color:#c9c9d4}
+
+    /* Sidebar */
+    .layout{display:grid;grid-template-columns:2.2fr 1fr;gap:1.5rem}
+    .panel{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1rem;box-shadow:var(--shadow)}
+    .list{display:grid;gap:.8rem}
+    .list .item{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:.8rem}
+    .pill{font-variant-numeric: tabular-nums;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:999px;background:#1f1f27;border:1px solid var(--border);color:#cfd3de;font-weight:700}
+
+    /* Newsletter CTA */
+    .cta-band{margin:2rem 0;padding:2rem;border-radius:var(--radius);background:linear-gradient(135deg,#171720,#1f1f2b);border:1px solid var(--border);box-shadow:var(--shadow);display:grid;gap:.8rem}
+    .cta-band h3{font-family:"Playfair Display",serif;font-size:1.6rem;margin:0}
+    .form{display:flex;gap:.6rem;flex-wrap:wrap}
+    .form input{flex:1;min-width:240px;background:#0f0f13;color:#e0e0ea;border:1px solid var(--border);border-radius:999px;padding:.75rem 1rem}
+    .form button{background:var(--accent);border:1px solid #6a2b2b;color:#111;padding:.75rem 1rem;border-radius:999px;font-weight:800}
+    .form small{color:var(--muted)}
+
+    /* Footer */
+    footer{margin-top:3rem;border-top:1px solid var(--border);background:#0b0b0d}
+    .footer-grid{display:grid;gap:1.2rem;grid-template-columns:2fr 1fr 1fr 1fr;padding:2rem 0}
+    .footer-grid h4{margin:0 0 .6rem;font-size:1rem;color:#dbe0ea;text-transform:uppercase;letter-spacing:.06em}
+    .links{display:grid;gap:.35rem}
+    .links a{color:#bac2d5}
+    .bottom{border-top:1px solid var(--border);color:var(--muted);font-size:.9rem;padding:1rem 0}
+
+    /* Utilities */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+    /* Responsive */
+    @media (max-width: 1024px){
+      .grid-hero{grid-template-columns:1fr}
+      .stack{grid-template-columns:1fr;grid-auto-rows:auto}
+      .layout{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width: 720px){
+      .menu, .searchbar{display:none}
+      .hamburger{display:inline-flex;gap:.5rem;align-items:center;background:#17171d;border:1px solid var(--border);padding:.5rem .75rem;border-radius:999px}
+      .grid.cols-3{grid-template-columns:1fr}
+      .footer-grid{grid-template-columns:1fr 1fr}
+    }
+
+    /* Mobile menu overlay */
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);display:none}
+    .drawer{position:fixed;inset:0 0 0 auto; width:min(86%,360px);background:#0e0e12;border-left:1px solid var(--border);padding:1rem;display:none}
+    .drawer .menu a{display:block}
+    .drawer.open, .overlay.open{display:block}
+  </style>
+</head>
+<body>
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="container">
+      <div class="chip"><span class="dot"></span> Breaking: Major climate pact reached</div>
+      <div style="display:flex;align-items:center;gap:1rem">
+        <a href="#" class="chip" title="RSS Feed">RSS</a>
+        <a href="#" class="chip" title="Subscribe">Subscribe</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#" aria-label="Homepage">
+        <span class="logo" aria-hidden="true"></span>
+        <h1>Global Morning</h1>
+      </a>
+
+      <nav class="menu" aria-label="Primary">
+        <a href="#" data-cat="all" class="tab-link">Latest</a>
+        <a href="#" data-cat="World" class="tab-link">World</a>
+        <a href="#" data-cat="Business" class="tab-link">Business</a>
+        <a href="#" data-cat="Tech" class="tab-link">Tech</a>
+        <a href="#" data-cat="Culture" class="tab-link">Culture</a>
+        <a href="#" data-cat="Travel" class="tab-link">Travel</a>
+        <a href="#" data-cat="Sports" class="tab-link">Sports</a>
+        <a href="#" data-cat="Opinion" class="tab-link">Opinion</a>
+      </nav>
+
+      <div class="searchbar" role="search">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input type="search" placeholder="Search articles" aria-label="Search" />
+      </div>
+
+      <button class="cta" type="button">Subscribe</button>
+      <button class="hamburger" type="button" id="openMenu" aria-label="Open menu">
+        <svg class="icon" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        Menu
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="overlay" id="overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;margin-bottom:1rem">
+      <div class="brand"><span class="logo"></span><strong>Global Morning</strong></div>
+      <button class="chip" id="closeMenu" aria-label="Close menu">Close</button>
+    </div>
+    <nav class="menu" style="flex-direction:column;gap:.25rem">
+      <a href="#" data-cat="all" class="tab-link">Latest</a>
+      <a href="#" data-cat="World" class="tab-link">World</a>
+      <a href="#" data-cat="Business" class="tab-link">Business</a>
+      <a href="#" data-cat="Tech" class="tab-link">Tech</a>
+      <a href="#" data-cat="Culture" class="tab-link">Culture</a>
+      <a href="#" data-cat="Travel" class="tab-link">Travel</a>
+      <a href="#" data-cat="Sports" class="tab-link">Sports</a>
+      <a href="#" data-cat="Opinion" class="tab-link">Opinion</a>
+    </nav>
+  </aside>
+
+  <main>
+    <!-- HERO -->
+    <section class="container hero" aria-label="Top Stories">
+      <div class="grid-hero">
+        <!-- Big feature -->
+        <article class="feature">
+          <img src="https://images.unsplash.com/photo-1495020689067-958852a7765e?q=80&w=1600&auto=format&fit=crop" alt="Newspapers and coffee mug on a table" />
+          <div class="content">
+            <span class="badge badge--accent">World</span>
+            <h2>Historic climate pact sets aggressive 2035 targets</h2>
+            <p class="meta">By Maya Singh • 12 min read</p>
+          </div>
+        </article>
+
+        <!-- Right stack -->
+        <div class="stack">
+          <article class="feature">
+            <img src="https://images.unsplash.com/photo-1454165205744-3b78555e5572?q=80&w=1400&auto=format&fit=crop" alt="Laptop with financial charts" />
+            <div class="content">
+              <span class="badge">Business</span>
+              <h2>Central banks signal a coordinated rate slowdown</h2>
+              <p class="meta">7 min read</p>
+            </div>
+          </article>
+          <article class="feature">
+            <img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f?q=80&w=1400&auto=format&fit=crop" alt="AI circuit brain" />
+            <div class="content">
+              <span class="badge">Tech</span>
+              <h2>Open compute fuels the next wave of AI startups</h2>
+              <p class="meta">5 min read</p>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Category Tabs -->
+      <div class="tabs" role="tablist" aria-label="Categories">
+        <button class="tab active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="tab" data-filter="World" role="tab">World</button>
+        <button class="tab" data-filter="Business" role="tab">Business</button>
+        <button class="tab" data-filter="Tech" role="tab">Tech</button>
+        <button class="tab" data-filter="Culture" role="tab">Culture</button>
+        <button class="tab" data-filter="Travel" role="tab">Travel</button>
+        <button class="tab" data-filter="Sports" role="tab">Sports</button>
+        <button class="tab" data-filter="Opinion" role="tab">Opinion</button>
+      </div>
+
+      <!-- Main layout with sidebar -->
+      <div class="layout">
+        <!-- Articles Grid -->
+        <section aria-label="Latest Articles" class="grid cols-3" id="articleGrid">
+          
+          <!-- CARD TEMPLATE x12 -->
+          <article class="card" data-category="World">
+            <img src="https://images.unsplash.com/photo-1529078155058-5d716f45d604?q=80&w=1600&auto=format&fit=crop" alt="Crowded city street at dusk" />
+            <div class="body">
+              <span class="badge">World</span>
+              <h3 class="title"><a href="#">Global cities race to expand affordable transit</a></h3>
+              <p class="excerpt">Governments unveil bold plans to make public transport faster, greener and more equitable.</p>
+              <p class="meta">19 Aug • 8 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Business">
+            <img src="https://images.unsplash.com/photo-1559526324-593bc073d938?q=80&w=1600&auto=format&fit=crop" alt="Stack of coins with a small plant" />
+            <div class="body">
+              <span class="badge">Business</span>
+              <h3 class="title"><a href="#">Sustainable finance hits a new milestone</a></h3>
+              <p class="excerpt">Capital flows into climate tech smash previous records as investors eye resilient growth.</p>
+              <p class="meta">18 Aug • 6 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Tech">
+            <img src="https://images.unsplash.com/photo-1451186859696-371d9477be93?q=80&w=1600&auto=format&fit=crop" alt="Rows of lit server racks" />
+            <div class="body">
+              <span class="badge">Tech</span>
+              <h3 class="title"><a href="#">Data centers go modular to cut energy use</a></h3>
+              <p class="excerpt">New cooling and layout designs promise major efficiency gains at scale.</p>
+              <p class="meta">17 Aug • 4 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Culture">
+            <img src="https://images.unsplash.com/photo-1520975922284-9d264f4b0d62?q=80&w=1600&auto=format&fit=crop" alt="Art gallery with colorful abstract paintings" />
+            <div class="body">
+              <span class="badge">Culture</span>
+              <h3 class="title"><a href="#">Biennale showcases artists redefining the archive</a></h3>
+              <p class="excerpt">A new generation dives into memory, identity and the politics of preservation.</p>
+              <p class="meta">16 Aug • 9 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Travel">
+            <img src="https://images.unsplash.com/photo-1505765050516-f72dcac9c60e?q=80&w=1600&auto=format&fit=crop" alt="Scenic train through mountains" />
+            <div class="body">
+              <span class="badge">Travel</span>
+              <h3 class="title"><a href="#">The return of the grand continental rail tour</a></h3>
+              <p class="excerpt">Slow travel is back, with sleeper routes and panoramic coaches selling out across Europe.</p>
+              <p class="meta">15 Aug • 7 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Sports">
+            <img src="https://images.unsplash.com/photo-1502877338535-766e1452684a?q=80&w=1600&auto=format&fit=crop" alt="Stadium lights over a pitch" />
+            <div class="body">
+              <span class="badge">Sports</span>
+              <h3 class="title"><a href="#">Underdogs write history in a stunning cup run</a></h3>
+              <p class="excerpt">Against the odds, a small club knocks out two giants in consecutive weeks.</p>
+              <p class="meta">14 Aug • 5 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Opinion">
+            <img src="https://images.unsplash.com/photo-1484807352052-23338990c6c6?q=80&w=1600&auto=format&fit=crop" alt="Closeup of a fountain pen on paper" />
+            <div class="body">
+              <span class="badge">Opinion</span>
+              <h3 class="title"><a href="#">It’s time to redesign the attention economy</a></h3>
+              <p class="excerpt">We can build healthier platforms by aligning incentives with human well‑being.</p>
+              <p class="meta">13 Aug • 4 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="World">
+            <img src="https://images.unsplash.com/photo-1473654729523-203e25dfda10?q=80&w=1600&auto=format&fit=crop" alt="Wind turbines at sunrise" />
+            <div class="body">
+              <span class="badge">World</span>
+              <h3 class="title"><a href="#">Wind power surges past coal in key markets</a></h3>
+              <p class="excerpt">Grid operators report record renewable penetration amid favorable weather patterns.</p>
+              <p class="meta">12 Aug • 6 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Business">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1600&auto=format&fit=crop" alt="Team collaborating in an office" />
+            <div class="body">
+              <span class="badge">Business</span>
+              <h3 class="title"><a href="#">The 4‑day week pilots show lasting gains</a></h3>
+              <p class="excerpt">Productivity and retention remain high two years on, with burnout trending down.</p>
+              <p class="meta">11 Aug • 8 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Tech">
+            <img src="https://images.unsplash.com/photo-1518779579013-5c31b0a83baf?q=80&w=1600&auto=format&fit=crop" alt="Robotics arm assembling electronics" />
+            <div class="body">
+              <span class="badge">Tech</span>
+              <h3 class="title"><a href="#">Robotics leap from factory floors to micro‑labs</a></h3>
+              <p class="excerpt">Miniaturized actuators unlock precise handling for biotech research.</p>
+              <p class="meta">10 Aug • 3 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Culture">
+            <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1600&auto=format&fit=crop" alt="Audience in a theater" />
+            <div class="body">
+              <span class="badge">Culture</span>
+              <h3 class="title"><a href="#">Local theaters reinvent the subscription model</a></h3>
+              <p class="excerpt">Mix‑and‑match passes lure younger audiences back to live performance.</p>
+              <p class="meta">09 Aug • 6 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Travel">
+            <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1600&auto=format&fit=crop" alt="Coastal village on cliffs" />
+            <div class="body">
+              <span class="badge">Travel</span>
+              <h3 class="title"><a href="#">Mediterranean micro‑escapes for autumn</a></h3>
+              <p class="excerpt">Tiny islands, car‑free towns and shoulder‑season serenity.</p>
+              <p class="meta">08 Aug • 5 min read</p>
+            </div>
+          </article>
+
+          <article class="card" data-category="Sports">
+            <img src="https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=1600&auto=format&fit=crop" alt="Football spiraling through the air" />
+            <div class="body">
+              <span class="badge">Sports</span>
+              <h3 class="title"><a href="#">Analytics reshape mid‑game coaching decisions</a></h3>
+              <p class="excerpt">Real‑time models nudge managers to take smarter risks.</p>
+              <p class="meta">07 Aug • 4 min read</p>
+            </div>
+          </article>
+        </section>
+
+        <!-- Sidebar -->
+        <aside class="panel" aria-label="Sidebar">
+          <h3 style="margin-top:0">Trending</h3>
+          <div class="list" style="margin-bottom:1rem">
+            <div class="item"><span class="pill">1</span><a href="#">How green steel changes the auto industry</a></div>
+            <div class="item"><span class="pill">2</span><a href="#">A pocket guide to democratic reform</a></div>
+            <div class="item"><span class="pill">3</span><a href="#">What’s behind the boom in night trains</a></div>
+            <div class="item"><span class="pill">4</span><a href="#">Five ways cities cool down heat islands</a></div>
+            <div class="item"><span class="pill">5</span><a href="#">Quiet luxury meets sustainable fashion</a></div>
+          </div>
+
+          <h3>Editor's Picks</h3>
+          <div class="list">
+            <a href="#">The year AI became boring—and useful</a>
+            <a href="#">How libraries are powering climate resilience</a>
+            <a href="#">Designing walkable neighborhoods from scratch</a>
+            <a href="#">Europe’s craft chocolate revolution</a>
+          </div>
+        </aside>
+      </div>
+
+      <!-- Newsletter band -->
+      <section class="cta-band" aria-label="Newsletter">
+        <h3>Get the brief in your inbox</h3>
+        <p style="margin:0">Weekly highlights, no noise. Unsubscribe anytime.</p>
+        <form class="form" onsubmit="event.preventDefault(); alert('Thanks for subscribing!');">
+          <label class="sr-only" for="email">Email</label>
+          <input id="email" type="email" required placeholder="you@example.com" />
+          <button type="submit">Subscribe</button>
+          <small>By subscribing you agree to our <a href="#" style="color:var(--link)">Terms</a> & <a href="#" style="color:var(--link)">Privacy</a>.</small>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div class="brand" style="margin-bottom:.6rem"><span class="logo"></span><strong>Global Morning</strong></div>
+        <p style="color:#c2c6d5">Independent journalism on the forces shaping our world.</p>
+      </div>
+      <div>
+        <h4>Sections</h4>
+        <div class="links">
+          <a href="#">World</a>
+          <a href="#">Business</a>
+          <a href="#">Tech</a>
+          <a href="#">Culture</a>
+          <a href="#">Travel</a>
+          <a href="#">Sports</a>
+          <a href="#">Opinion</a>
+        </div>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <div class="links">
+          <a href="#">About</a>
+          <a href="#">Contact</a>
+          <a href="#">Careers</a>
+          <a href="#">Advertise</a>
+        </div>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="links">
+          <a href="#">X / Twitter</a>
+          <a href="#">Instagram</a>
+          <a href="#">YouTube</a>
+          <a href="#">RSS</a>
+        </div>
+      </div>
+    </div>
+    <div class="container bottom">© <span id="year"></span> Global Morning. All rights reserved.</div>
+  </footer>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile drawer
+    const drawer = document.getElementById('drawer');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('openMenu');
+    const closeBtn = document.getElementById('closeMenu');
+    function openMenu(){ drawer.classList.add('open'); overlay.classList.add('open'); drawer.setAttribute('aria-hidden','false'); }
+    function closeMenu(){ drawer.classList.remove('open'); overlay.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); }
+    openBtn?.addEventListener('click', openMenu);
+    closeBtn?.addEventListener('click', closeMenu);
+    overlay?.addEventListener('click', closeMenu);
+
+    // Category filter (tabs + nav links share data attributes)
+    const tabs = Array.from(document.querySelectorAll('.tab'));
+    const links = Array.from(document.querySelectorAll('.tab-link'));
+    const cards = Array.from(document.querySelectorAll('#articleGrid .card'));
+
+    function setActive(filter){
+      tabs.forEach(t => t.classList.toggle('active', t.dataset.filter === filter || (filter==='all' && t.dataset.filter==='all')));
+    }
+    function applyFilter(filter){
+      setActive(filter);
+      cards.forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+      });
+      closeMenu();
+    }
+
+    tabs.forEach(tab => tab.addEventListener('click', () => applyFilter(tab.dataset.filter)));
+    links.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); applyFilter(link.dataset.cat || 'all'); }));
+  </script>
+</body>
+</html>
